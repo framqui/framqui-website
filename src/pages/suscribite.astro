@@ -20,24 +20,25 @@ const unsubMessages = {
 };
 ---
 
-<BaseLayout active="suscribite" title="Suscríbete - Framqui" description="Suscríbete para recibir notificaciones cuando se publique un nuevo artículo o práctica.">
+<BaseLayout active="suscribite" title="Suscríbete - Framqui" description="Suscríbete para recibir notificaciones cuando algo nuevo se publique.">
   <h1>Suscríbete</h1>
 
-  <p class="text-sm text-muted">Recibe notificaciones en tu correo cuando algo nuevo se publique.</p>
-  <form action="/api/subscribe" method="POST" class="mt-3 flex flex-col gap-3">
-    <input name="email" type="email" placeholder="tu@correo.com" required class="field" />
-    <p class="text-left text-sm text-muted">Envío bajo Resend.</p>
-    <button type="submit" class="btn w-full">Suscríbete</button>
+  <p class="page-lead">Suscríbete para recibir notificaciones cuando algo nuevo se publique.</p>
+  <form action="/api/subscribe" method="POST" class="stack-form">
+    <input name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required class="field" />
+    <p class="page-note">El correo se envía con Resend. Confirma la suscripción en tu bandeja o en la carpeta de spam.</p>
+    <button type="submit" class="btn">Suscríbete</button>
   </form>
   {status && messages[status] && (
     <p class:list={['notice mt-3', status === 'error' ? 'notice-error' : status === 'already' ? 'notice-warn' : 'notice-ok']}>{messages[status]}</p>
   )}
 
   <section class="mt-10">
-    <button type="button" id="unsub-toggle" class="unsub-toggle">¿Ya no quieres recibir notificaciones? Ingresa tu correo para desuscribirte.</button>
-    <form id="unsub-form" action="/api/unsubscribe" method="POST" class="mt-3 flex flex-col gap-3" hidden={!unsub}>
-      <input name="email" type="email" placeholder="tu@correo.com" required class="field" />
-      <button type="submit" class="btn w-full">Desuscribirme</button>
+    <button type="button" id="unsub-toggle" class="unsub-toggle">Dejar de recibir notificaciones</button>
+    <form id="unsub-form" action="/api/unsubscribe" method="POST" class="stack-form" hidden={!unsub}>
+      <input name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required class="field" />
+      <p class="page-note">Para desuscribirte, coloca tu correo y no recibirás más notificaciones.</p>
+      <button type="submit" class="btn">Desuscribirme</button>
     </form>
     {unsub && unsubMessages[unsub] && (
       <p class:list={['notice mt-3', unsub === 'success' ? 'notice-ok' : unsub === 'notfound' ? 'notice-warn' : 'notice-error']}>{unsubMessages[unsub]}</p>
@@ -68,6 +69,9 @@ const unsubMessages = {
   }
 
   .unsub-toggle:hover {
-    color: var(--color-accent);
+    color: var(--color-bright);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
   }
 </style>

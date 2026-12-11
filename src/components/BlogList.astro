@@ -1,0 +1,29 @@
+---
+import { formatPostDate, isoPostDate } from '../lib/format-date.js';
+
+export interface Props {
+  posts: Array<{
+    slug: string;
+    data: {
+      title: string;
+      date: string | Date;
+    };
+  }>;
+  basePath: string;
+}
+
+const { posts, basePath } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <ol class="blog-list">
+    {posts.map((post) => (
+      <li>
+        <a href={`${basePath}/${post.slug}`}>
+          <h2>{post.data.title}</h2>
+          <time datetime={isoPostDate(post.data.date)}>{formatPostDate(post.data.date)}</time>
+        </a>
+      </li>
+    ))}
+  </ol>
+)}

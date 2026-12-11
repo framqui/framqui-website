@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticlePage from '../../components/ArticlePage.astro';
+import BlogPost from '../../components/BlogPost.astro';
 import { readMarkdown } from '../../lib/markdown.js';
 import { marked } from 'marked';
 
@@ -22,6 +22,6 @@ const { post } = Astro.props;
 const htmlContent = marked.parse(post.body, { gfm: true });
 ---
 
-<BaseLayout active="posts" title={`${post.data.title} - Cerebro - Framqui`} description={post.data.description || 'Artículos sobre desarrollo web, tecnología y programación.'}>
-  <ArticlePage htmlContent={htmlContent} backPath="/posts" showComments={true} />
+<BaseLayout active="posts" title={`${post.data.title} - Framqui`} description={post.data.description || post.data.title}>
+  <BlogPost title={post.data.title} date={post.data.date} htmlContent={htmlContent} showComments={true} />
 </BaseLayout>

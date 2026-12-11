@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleList from '../../components/ArticleList.astro';
+import BlogList from '../../components/BlogList.astro';
 import { readMarkdown } from '../../lib/markdown.js';
+import { isoPostDate } from '../../lib/format-date.js';
 
 const postsGlob = import.meta.glob('../../content/posts/*.md', { eager: true, query: '?raw', import: 'default' });
-const articles = Object.entries(postsGlob).map(([path, raw]) => readMarkdown(path, raw)).sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+const posts = Object.entries(postsGlob)
+  .map(([path, raw]) => readMarkdown(path, raw))
+  .sort((a, b) => isoPostDate(b.data.date).localeCompare(isoPostDate(a.data.date)));
 ---
 
-<BaseLayout active="posts" title="Cerebro - Framqui" description="Artículos y escritos sobre desarrollo web, tecnología y programación.">
-  <ArticleList
-    title="Cerebro"
-    articles={articles}
-    basePath="/posts"
-  />
+<BaseLayout active="posts" title="Cerebro - Framqui" description="Almacenamiento de mis investigaciones, conocimientos y recursos.">
+  <div class="blog-index">
+    <h1>Cerebro</h1>
+    <p class="blog-intro">Almacenamiento de mis investigaciones, conocimientos y recursos.</p>
+    <BlogList posts={posts} basePath="/posts" />
+  </div>
 </BaseLayout>

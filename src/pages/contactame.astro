@@ -4,15 +4,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout active="contactame" title="Contáctame - Framqui" description="Envíame un mensaje sobre proyectos, propuestas, ideas, tecnología o cualquier consulta.">
   <h1>Contáctame</h1>
-  <p class="text-sm text-muted">Si quieres hablar de una idea o un proyecto, invitarme a un café, proponer una charla o escribirme por cualquier otro motivo.</p>
-  <form id="contact-form" class="mt-3 grid gap-3" method="POST" action="https://formsubmit.co/andfera201@gmail.com">
+  <p class="page-lead">Si quieres hablar de una idea o un proyecto, invitarme a un café, proponer una charla o escribirme por cualquier otro motivo.</p>
+  <form id="contact-form" class="stack-form" method="POST" action="https://formsubmit.co/andfera201@gmail.com">
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_subject" value="FRAMQUI.CONTACTAME" />
-    <input type="text" name="name" placeholder="Tu nombre" required class="field" />
-    <input type="email" name="email" placeholder="Correo de contacto" required class="field" />
+    <input type="text" name="name" placeholder="Nombre" autocomplete="name" required class="field" />
+    <input type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required class="field" />
     <input type="text" name="asunto" placeholder="Asunto" required class="field" />
-    <textarea name="message" placeholder="Tu mensaje" rows="5" required class="field resize-y"></textarea>
-    <p class="text-left text-sm text-muted">Validación bajo FormSubmit.</p>
-    <button type="submit" class="btn w-full">Enviar</button>
+    <textarea name="message" placeholder="Mensaje" rows="5" required class="field resize-y"></textarea>
+    <p class="page-note">El mensaje se envía con FormSubmit.</p>
+    <button type="submit" class="btn">Enviar</button>
   </form>
 </BaseLayout>

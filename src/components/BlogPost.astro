@@ -1,0 +1,86 @@
+---
+import MarkdownContent from './MarkdownContent.astro';
+import { formatPostDate, isoPostDate } from '../lib/format-date.js';
+
+export interface Props {
+  title: string;
+  date: string | Date;
+  htmlContent: string;
+  backHref?: string;
+  showComments?: boolean;
+}
+
+const { title, date, htmlContent, backHref = '/posts', showComments = false } = Astro.props;
+const written = formatPostDate(date);
+const isoDate = isoPostDate(date);
+const titleMatch = htmlContent.match(/^<h1\b[^>]*>[\s\S]*?<\/h1>/);
+const bodyHtml = titleMatch ? htmlContent.slice(titleMatch[0].length) : htmlContent;
+---
+
+<article class="blog-post">
+  <a class="blog-back" href={backHref}>← Ir atrás</a>
+  <header>
+    <h1>{title}</h1>
+    <time datetime={isoDate}>{written}</time>
+  </header>
+  <MarkdownContent htmlContent={bodyHtml} />
+  {showComments && <section class="blog-comments">
+    <p>
+      Comentarios con una cuenta de GitHub. Quédate en el tema.
+      Más detalle en <a href="/politicas">privacidad</a>.
+    </p>
+    <div class="mt-6">
+      <script
+        src="https://giscus.app/client.js"
+        data-repo="framqui/framqui-website"
+        data-repo-id="R_kgDOVug6CA"
+        data-category="General"
+        data-category-id="DIC_kwDOVug6CM4DLO_O"
+        data-mapping="title"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="es"
+        crossorigin="anonymous"
+        loading="lazy"
+      ></script>
+    </div>
+  </section>}
+</article>
+<script>
+  const article = document.querySelector('.blog-post');
+  const boxes = article ? [...article.querySelectorAll('input[type="checkbox"]')] : [];
+
+  if (boxes.length) {
+    const key = `framqui-tasks:${location.pathname}`;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || '{}');
+    } catch {
+      saved = {};
+    }
+
+    const taskId = (box, index) => `${index}:${box.closest('li')?.innerText.trim() ?? ''}`;
+
+    const persist = () => {
+      const next = {};
+      boxes.forEach((box, index) => {
+        next[taskId(box, index)] = box.checked;
+      });
+      localStorage.setItem(key, JSON.stringify(next));
+    };
+
+    boxes.forEach((box, index) => {
+      box.disabled = false;
+      if (typeof saved[taskId(box, index)] === 'boolean') box.checked = saved[taskId(box, index)];
+      box.addEventListener('change', persist);
+      box.closest('li')?.addEventListener('click', (event) => {
+        if (event.target === box) return;
+        box.checked = !box.checked;
+        box.dispatchEvent(new Event('change'));
+      });
+    });
+  }
+</script>

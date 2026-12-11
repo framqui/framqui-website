@@ -1,16 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleList from '../../components/ArticleList.astro';
+import BlogList from '../../components/BlogList.astro';
 import { readMarkdown } from '../../lib/markdown.js';
+import { isoPostDate } from '../../lib/format-date.js';
 
 const practicesGlob = import.meta.glob('../../content/practices/*.md', { eager: true, query: '?raw', import: 'default' });
-const articles = Object.entries(practicesGlob).map(([path, raw]) => readMarkdown(path, raw)).sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+const posts = Object.entries(practicesGlob)
+  .map(([path, raw]) => readMarkdown(path, raw))
+  .sort((a, b) => isoPostDate(b.data.date).localeCompare(isoPostDate(a.data.date)));
 ---
 
-<BaseLayout active="practices" title="Ejercicios - Framqui" description="Ejercicios y proyectos de automatización, scripts y DevOps.">
-  <ArticleList
-    title="Ejercicios"
-    articles={articles}
-    basePath="/practices"
-  />
+<BaseLayout active="practices" title="Ejercicios - Framqui" description="Mis talleres y prácticas de tecnologías y aprendizajes prácticos.">
+  <div class="blog-index">
+    <h1>Ejercicios</h1>
+    <p class="blog-intro">Mis talleres y prácticas de tecnologías y aprendizajes prácticos.</p>
+    <BlogList posts={posts} basePath="/practices" />
+  </div>
 </BaseLayout>

@@ -11,7 +11,6 @@ interface Props {
 }
 
 const { active = 'inicio', title, description } = Astro.props;
-const isHome = Astro.url.pathname === '/';
 
 let subscribers = 12;
 try {
@@ -42,10 +41,10 @@ const imageUrl = `${siteUrl}/favicon-192.png`;
     <meta name="description" content={pageDescription} />
     <meta name="author" content="Andres Ramos" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f7f7f5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
     <link rel="canonical" href={canonicalUrl} />
     <title>{pageTitle}</title>
     <meta property="og:site_name" content="Framqui" />
@@ -83,8 +82,11 @@ const imageUrl = `${siteUrl}/favicon-192.png`;
   </head>
   <body class="text-ink antialiased flex flex-col min-h-screen">
     <Header active={active} subscribers={subscribers} />
-    <main class={isHome ? 'home-main' : 'page-main'}>
-      {isHome ? <slot /> : <div class="page-inner"><slot /><button type="button" class="to-top">Subir →</button></div>}
+    <main class="page-main">
+      <div class="page-inner">
+        <slot />
+        {Astro.url.pathname !== '/' && <button type="button" class="to-top">Subir →</button>}
+      </div>
     </main>
     <Footer />
     <script>
